@@ -128,19 +128,16 @@ let
           export SLANG_TS=${ts}
           export SLANG_PARSER=${slang_parser}
 
-          cat > $NVIM_RC <<-'EOF'
-          ${nvim-rc}
-          EOF
+          cat ${pkgs.writeText "nvim.lua" nvim-rc} > "$NVIM_RC"
 
-          cat > $SHELL_RC <<-'EOF'
-          TRAPEXIT() {
-            rm "$SHELL_RC"
-            rm "$NVIM_RC"
-          }
-          EOF
+          if [ -z "$DIRENV_IN_ENVRC" ]; then
+            cat ${pkgs.writeText "zsh-shell" ''
+              TRAPEXIT() { rm -f "$SHELL_RC" "$NVIM_RC"; }
+            ''} > "$SHELL_RC"
 
-          if command -v >/dev/null zsh; then
-            exec zsh --rcs -i -c "source .zsh-shell; zsh -i"
+            if command -v >/dev/null zsh; then
+              exec zsh --rcs -i -c "source .zsh-shell; zsh -i"
+            fi
           fi
         '';
     };
@@ -150,5 +147,5 @@ rec {
   full = pkgs.mkShell (mkShellConfig {
     add_nvimrc = true;
   });
-  default = minimal;
+  default = full;
 }

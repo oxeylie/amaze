@@ -78,11 +78,9 @@ endif
 -include $$($(1)_OBJ:.o=.d)
 endef
 
-.PHONY: all check clean tests lsp_configs
+.PHONY: all check clean tests gen_ccmds clean_ccmds
 all: client server
 tests: common_test client_test server_test
-clean:
-	rm -rf $(ODIR) $(OUTDIR)
 
 # client & server template
 $(eval $(call BUILD_TEMPLATE,common,$(BASEDIR)/common,,\
@@ -105,9 +103,15 @@ SPACE       := $(empty) $(empty)
 JSON_PATHS  := $(subst $(SPACE),$(COMMA),$(patsubst %,"%",$(client_INCDIRS) $(common_INCDIRS) $(server_INCDIRS)))
 JSON_MACROS := $(subst $(SPACE),$(COMMA),$(patsubst %,"%",$(SC_DEFINES)))
 
-lsp_configs: compile_commands.json slangdconfig.json
 slangdconfig.json: Makefile
 	@printf '{ "slang": { "additionalSearchPaths": [%s], "predefinedMacros": [%s] } }' \
 		'$(JSON_PATHS)' '$(JSON_MACROS)' > $@
+
 compile_commands.json: Makefile clean
 	@compiledb make
+
+gen_ccmds: compile_commands.json slangdconfig.json
+clean_ccmds:
+	rm compile_commands.json slangdconfig.json
+clean:
+	rm -rf $(ODIR) $(OUTDIR)

@@ -14,7 +14,7 @@ Amaze aims to be a TUI game with ascii graphics that simulates a 3d open-world, 
 
 ## Documentation
 
-See [documentaiton folder](docs/).
+See [documentation folder](docs/).
 
 ## Compilation
 

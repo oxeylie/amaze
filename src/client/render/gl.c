@@ -136,6 +136,7 @@ glcmdqueue_t init_glcmdqueue(gldev_t device) {
   glcmdqueue_t cmdqueue;
 
 #if defined(GL_USE_VULKAN)
+  // On vulkan, glcmd queue should init a command pool in order to later create command buffers
 #elif defined(GL_USE_METAL)
   id cmdqueue_obj = objc_CALLMTD(id, device->_data->dev_obj,
                                  objc_SEL(newCommandQueue));

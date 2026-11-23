@@ -37,12 +37,16 @@ typedef struct glshaderep_opdata* glshaderep_t;
 typedef struct glcmdqueue_opdata* glcmdqueue_t;
 typedef struct glinst* glinst_t;
 typedef struct gldev* gldev_t;
+typedef struct glcmdbuf_opdata* glcmdbuf_t;
+typedef struct gldatabuf_opdata* gldatabuf_t;
 
 // Opaque structures
+struct glpipeline_opdata;
+struct gldatabuf_opdata;
+struct glcmdbuf_opdata;
 struct glcmdqueue_opdata;
 struct glshaderep_opdata;
 struct glshaner_opdata;
-struct glpipeline_opdata;
 struct gldev_opdata;
 struct glinst_opdata;
 
@@ -84,10 +88,16 @@ int init_gldevs(glinst_t instance, gldev_t* devices, uint max_devices);
 // Frees GPU device
 // - device contains the device to be freed
 void shutdown_gldev(gldev_t device);
+
+/// Command operations
 // Inits the device's command queue
 // - device contains the GPU from which the command queue must be initialized
 // - [return] return glcmdqueue_t on success, NULL on failure + errno
 glcmdqueue_t init_glcmdqueue(gldev_t device);
+// TODO: implement shutdown
+// Create a command buffer for a dedicated command queue
+glcmdbuf_t create_glcmdbuf(glcmdqueue_t cmdqueue);
+// TODO: append to buffer ?
 
 /// Shader operations
 // Load a shader on a GPU device
@@ -101,14 +111,14 @@ glshader_t create_glshader(gldev_t device, uint8_t* shader_data);
 // - [return] glshaderep_t shader entry on success, NULL on failure + errno
 glshaderep_t create_glshaderep(glshader_t shader, char* symbol_name);
 
+/// Pipeline operations
 // Create a compute pipeline on a device
 // - device contains the GPU device on which the pipeline should be created
 // - entrypoint contains the entrypoint for a shader function to be executed in the pipeline
 // - [return] glpipeline_t pipeline on success, NULL on failure + errno
 glpipeline_t create_glpipeline(gldev_t device, glshaderep_t entrypoint, enum glpipeline_type pipeline_type);
-
-// void* gpu_create_cmdqueue(void* gpu);
-// void* gpu_create_cmdbuf(void* cmdqueue);
-// void* gpu_create_databuf(void* gpu, size_t size);
+// Create a new data buffer for device
+gldatabuf_t create_gldatabuf(gldev_t device);
+// TODO: buffer binding ?
 
 #endif // RENDER_GL_H
