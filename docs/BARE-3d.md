@@ -199,7 +199,7 @@ We want to know the coordinates of the intersection point $`\vec{I} = \vec{E} + 
 \end{gather*}
 ```
 
-We therefore need to solve the latest to find $m$ and $m'$ coordinates of $I$ on $P$. We can use cramer's for that:
+We therefore need to solve the latest to find $m$ and $m'$ coordinates of $I$ on $P$. We can use cramer's rule for that:
 
 ```math
 \begin{gather*}
