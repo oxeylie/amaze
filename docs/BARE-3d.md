@@ -7,7 +7,7 @@ BARE-3d (Basic Ascii Rendering Engine 3d) works using a raycasting technique to 
 The world and eye referencial are orthonormal basis of space defined by respectively $O,\vec{i},\vec{j},\vec{k}$ and $E,\vec{i'},\vec{j'},\vec{k'}$.
 The eye referencial takes $\vec{i'}$ and $\vec{j'}$ as the coordinates axis for screen width and height, and $\vec{k'}$ as depth.
 
-### Chaging referencial
+### Changing referencial
 
 To change a vector $`\vec{v} = \begin{bmatrix} x & y & z \end{bmatrix}^T`$ from basis $O,\vec{i},\vec{j},\vec{k}$ to basis $O',\vec{i'},\vec{j'},\vec{k'}$ with $\vec{i},\vec{j}$ and $\vec{k}$ already expressed with $\vec{i'},\vec{j'},\vec{k'}$ we can establish:
 
